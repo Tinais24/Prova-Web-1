@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão Financeira</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Gestão de Transações Financeiras</h1>
+
+        <!-- Formulário para Criar e Atualizar Transações -->
+
+        <div class="form-container">
+            <h2>Adicionar / Editar Transação</h2>
+            <form id="transactionForm">
+
+                <!-- Campo oculto para guardar o ID durante a edição -->
+
+                <input type="hidden" id="transactionId">
+
+                <div class="form-group">
+                    <label for="descricao">Descrição:</label>
+                    <input type="text" id="descricao" placeholder="Ex: Salário, Aluguel" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="valor">Valor (R$):</label>
+                    <input type="number" id="valor" step="0.01" placeholder="Ex: 150.50" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="tipo">Tipo:</label>
+                    <select id="tipo" required>
+                        <option value="Receita">Receita</option>
+                        <option value="Despesa">Despesa</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="data">Data:</label>
+                    <input type="date" id="data" required>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn-salvar">Salvar Transação</button>
+                    <button type="button" class="btn-cancelar" id="cancelButton" style="display: none;">Cancelar Edição</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Tabela para Listar as Transações -->
+
+        <div class="table-container">
+            <h2>Histórico de Transações</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Descrição</th>
+                        <th>Valor (R$)</th>
+                        <th>Tipo</th>
+                        <th>Data</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="transactionTableBody">
+                    <!-- As linhas da tabela serão inseridas aqui via JavaScript -->
+                     
+                </tbody>
+            </table>
+             <div id="summary">
+                <p>Total Receitas: <span id="totalReceitas">R$ 0,00</span></p>
+                <p>Total Despesas: <span id="totalDespesas">R$ 0,00</span></p>
+                <p>Saldo Final: <span id="saldoFinal">R$ 0,00</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
